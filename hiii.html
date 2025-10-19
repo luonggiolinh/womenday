@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Messenger 💌</title>
+  <style>
+    html,body{
+      margin:0;padding:0;height:100%;width:100%;
+      overflow:hidden;
+      font-family:'Segoe UI',Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#ffe6ea,#ffd1dc);
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+    }
+    h1{
+      color:#d6336c;
+      font-size:2.2rem;
+      text-align:center;
+      max-width:90%;
+      line-height:1.4;
+      opacity:0;
+      transition:opacity 0.5s ease;
+      white-space:pre-line;
+    }
+    @keyframes float{
+      0%{transform:translateY(100vh) scale(0.8) rotate(0deg);opacity:0;}
+      10%{opacity:1;}
+      100%{transform:translateY(-10vh) scale(1.2) rotate(360deg);opacity:0;}
+    }
+    .heart{
+      position:absolute;
+      color:#ff6b81;
+      font-size:18px;
+      opacity:0.8;
+      animation:float 6s linear infinite;
+    }
+    iframe {
+      position:fixed;
+      bottom:0;left:0;
+      width:0;height:0;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="msg">💗</h1>
+
+  <!-- Nhạc nền Zing MP3 (ẩn) -->
+  <iframe
+  src="https://zingmp3.vn/embed/song/Z76ZEEAO?start=true"
+  width="0" height="0" frameborder="0"
+  allow="autoplay">
+  </iframe>
+
+  <script>
+    const messages = [
+      "Hello Ngọc Anh!!! 💖",
+      "Hôm nay là 20-10, anh chúc em có một ngày lễ thật ý nghĩa và hạnh phúc nhee 🌸",
+      "Nhân tiện đây anh cũng muốn nói là...",
+      "Chặng đường ở trước còn nhiều thử thách 🚶‍♀️",
+      "Hãy để anh cùng em vượt qua những khó khăn đó, để anh gánh vác muộn phiền thay em được khônggg 💞",
+      "Anh không hứa sẽ thật hoàn hảo, nhưng anh sẽ làm tốt nhất những điều anh có thể 💫",
+      "ANH YÊU EMMM........ ❤️❤️❤️"
+    ];
+
+    const msgEl = document.getElementById('msg');
+    let index = 0;
+
+    function typeSentence(sentence, callback){
+      msgEl.textContent = '';
+      msgEl.style.opacity = 1;
+      let i = 0;
+      function type(){
+        if(i < sentence.length){
+          msgEl.textContent += sentence.charAt(i);
+          i++;
+          setTimeout(type, 60);
+        } else {
+          if(callback) setTimeout(callback, 2500);
+        }
+      }
+      type();
+    }
+
+    function showNext(){
+      if(index >= messages.length) return;
+      msgEl.style.opacity = 0;
+      setTimeout(()=>{
+        typeSentence(messages[index++], showNext);
+      },500);
+    }
+
+    showNext();
+
+    // hiệu ứng tim bay
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = Math.random()*100+'vw';
+      heart.style.animationDuration = 4+Math.random()*4+'s';
+      heart.style.fontSize = 16+Math.random()*20+'px';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),8000);
+    }
+    setInterval(createHeart,400);
+  </script>
+</body>
+</html>
